@@ -10,3 +10,5 @@ bin
 .metadata
 transaction.log
 *.iml
+/2026/out
+AoC_Id.txt
