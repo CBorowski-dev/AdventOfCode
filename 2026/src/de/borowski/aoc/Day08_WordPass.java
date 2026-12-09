@@ -7,7 +7,7 @@ public class Day08_WordPass {
 	static String seed = "abcde";
 	static int passwordStart = 60;
 	static int passwordLength = 8;
-	 */
+	*/
 
 	// Values
 	static String seed = "kjfvqbtp";
@@ -15,17 +15,30 @@ public class Day08_WordPass {
 	static int passwordLength = 16;
 
 	public static void main(String[] args) {
+		long minLength = passwordStart + passwordLength + 100000000000000l;
+		StringBuilder sbFrom = new StringBuilder(seed);
+		String sbTo = null, sbToPrev;
 
-		int minLength = passwordStart + passwordLength;
-		StringBuilder sb = new StringBuilder(seed);
 		int idx = 1;
+		long currentStartIndex = 0;
 		do {
-			String app = new StringBuilder(sb.substring(idx-1, 2*idx-1)).reverse().toString();
-			sb.append(app);
+			currentStartIndex += idx;
+			String app = new StringBuilder(sbFrom.substring(0, idx)).reverse().toString();
+			if (sbFrom.length() < (14142136 + seed.length())) {
+				sbFrom.append(app);
+			}
+			sbFrom.deleteCharAt(0);
+			sbToPrev = sbTo;
+			sbTo = app;
+			// System.out.println(sbTo);
 			idx++;
-		} while (sb.length() <= minLength);
+			if (currentStartIndex % 1000 == 0) System.out.println(currentStartIndex);
+		} while ((currentStartIndex+seed.length() )<= minLength);
+		String strBuffer = sbToPrev + sbTo;
 		System.out.println("--------------------------------");
-		System.out.println("Password : " + sb.substring(passwordStart-1, minLength-1));
+		int startPassword = passwordStart - seed.length();
+		int startSbTo = (int) (currentStartIndex - (long)idx + 1);
+		System.out.println("Password : " + sbTo.substring(startPassword-startSbTo-1, startPassword-startSbTo+passwordLength-1));
 	}
 
 }
